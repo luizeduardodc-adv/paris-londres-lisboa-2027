@@ -16,7 +16,7 @@
   color-scheme:light;
   --bg:#F3EFE7; --paper:#FBF9F4; --ink:#1B1B19; --muted:#6E6A61; --line:#DDD6C8;
   --sun:#E9B44C; --gold:#B39262;
-  --pa:#2F6B4F; --pb:#C4572E; --pc:#2C5D8F; --pd:#8A5A9E; --route:#1B1B19;
+  --pa:#2F6B4F; --pb:#C4572E; --pc:#2C5D8F; --pd:#8A5A9E; --pe:#2E7C78; --route:#1B1B19;
   --sea:#DCE4E3; --land:#FBF9F4; --border:#CBC3B2;
   --car:#2F6B4F; --train:#2C5D8F; --plane:#9A7436; --gold-soft:#ECE5D7;
   --display:"Bricolage Grotesque", "Avenir Next", "Helvetica Neue", sans-serif;
@@ -106,9 +106,9 @@ section > div:first-child{display:grid;gap:10px}
 .tip{font-size:.88rem;color:#57534B;background:#F5EEDD;border-radius:10px;padding:9px 12px}
 
 /* planos */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .tab{appearance:none;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:var(--r);padding:16px 18px 18px;cursor:pointer;display:grid;gap:6px;transition:transform .2s ease, box-shadow .2s ease}
-#tab-a{--c:var(--pa)} #tab-b{--c:var(--pb)} #tab-c{--c:var(--pc)} #tab-d{--c:var(--pd)}
+#tab-a{--c:var(--pa)} #tab-b{--c:var(--pb)} #tab-c{--c:var(--pc)} #tab-d{--c:var(--pd)} #tab-e{--c:var(--pe)}
 .tab:hover{transform:translateY(-3px);box-shadow:0 12px 24px -16px rgba(27,27,25,.5)}
 .tab:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .tab[aria-selected="true"]{background:var(--c);color:#fff;border-color:var(--c)}
@@ -116,7 +116,7 @@ section > div:first-child{display:grid;gap:10px}
 .tab .t{font-family:var(--display);font-size:1.5rem;font-weight:800;letter-spacing:-.025em;line-height:1.05}
 .tab .s{font-size:.84rem;opacity:.8}
 .panel{display:grid;gap:26px}
-#a{--c:var(--pa)} #b{--c:var(--pb)} #c{--c:var(--pc)} #d{--c:var(--pd)}
+#a{--c:var(--pa)} #b{--c:var(--pb)} #c{--c:var(--pc)} #d{--c:var(--pd)} #e{--c:var(--pe)}
 .panel .date{border-color:var(--c)}
 .summary{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .summary > *{min-width:0}
@@ -302,12 +302,13 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 <section id="miolo">
   <div><span class="eyebrow">01.02 a 04.02 · escolher um</span><h2>O miolo</h2>
-  <p class="muted" style="max-width:64ch">Quatro caminhos entre a saída de Paris e o Eurostar de 04.02. Os planos abaixo partem de Paris em 01.02; se ficarem em Paris até 03.02, sobra uma noite, e cada opção diz o que muda. Os preços do Eurostar são por pessoa, em classe Standard, consultados em 16.12.2026, e tendem a subir. Os tempos de trem são aproximados.</p></div>
+  <p class="muted" style="max-width:64ch">Cinco caminhos entre a saída de Paris e o Eurostar de 04.02. Os planos abaixo partem de Paris em 01.02; se ficarem em Paris até 03.02, sobra uma noite, e cada opção diz o que muda. Os preços do Eurostar são por pessoa, em classe Standard, consultados em 16.12.2026, e tendem a subir. Os tempos de trem são aproximados. A opção E, Edimburgo, tem preços para o casal consultados em 17.12.2026.</p></div>
   <div class="tabs" role="tablist" aria-label="Opções para o miolo">
     <button class="tab" role="tab" id="tab-a" aria-controls="a" aria-selected="true"><span class="eyebrow">Opção A</span><span class="t">Estrasburgo</span><span class="s">2 noites com mochila e volta a Paris</span></button>
     <button class="tab" role="tab" id="tab-b" aria-controls="b" aria-selected="false"><span class="eyebrow">Opção B</span><span class="t">Bruges e Gent</span><span class="s">Bélgica a caminho de Londres</span></button>
     <button class="tab" role="tab" id="tab-c" aria-controls="c" aria-selected="false"><span class="eyebrow">Opção C</span><span class="t">Amsterdam</span><span class="s">3 noites e Eurostar direto</span></button>
     <button class="tab" role="tab" id="tab-d" aria-controls="d" aria-selected="false"><span class="eyebrow">Opção D</span><span class="t">Tudo em Paris</span><span class="s">base fixa e bate-voltas</span></button>
+    <button class="tab" role="tab" id="tab-e" aria-controls="e" aria-selected="false"><span class="eyebrow">Opção E</span><span class="t">Edimburgo</span><span class="s">voo para a Escócia e trem até Londres</span></button>
   </div>
 
   <div class="planlayout">
@@ -401,11 +402,36 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
     </div>
   </div>
 
+  <div class="panel" role="tabpanel" id="e" aria-labelledby="tab-e" hidden>
+    <div class="summary">
+      <div class="nights">
+        <h3>Escócia e chegada a Londres por King's Cross</h3>
+        <p class="muted">Voo direto de Paris a Edimburgo, duas noites na cidade velha e trem de 4h20 até King's Cross, perto de Hackney. Dispensa o Eurostar. É a opção mais fria: média de 1 a 7 °C, com vento, chuva frequente e escuro por volta das 17h.</p>
+        <div class="bar" aria-label="Noites: Paris 1, Edimburgo 2"><div style="flex:1;background:var(--ink)">Paris 1</div><div style="flex:2;background:var(--pe)">Edimburgo 2</div></div>
+      </div>
+      <dl class="kv">
+        <dt>Voo 02.02</dt><dd>easyJet CDG 10:05 → 10:55, cerca de €96 o casal só com bagagem de mão; mala de 23 kg à parte (até £60 no aeroporto). Air France às 09:40, cerca de €171</dd>
+        <dt>Trem 04.02</dt><dd>Lumo Edimburgo → King's Cross, 08:26 ou 11:25, cerca de £68 o casal; LNER cerca de £83</dd>
+        <dt>Hotel</dt><dd>Motel One Princes ou Royal, cerca de €186 a €207 por 2 noites</dd>
+        <dt>Custo</dt><dd>cerca de €530 o casal com castelo e uísque; €415 a €490 a mais que o Eurostar direto, conforme a mala</dd>
+        <dt>Se até 03.02</dt><dd>uma noite só, voando em 03.02; fica corrido, mas funciona</dd>
+        <dt>Se até 01.02</dt><dd>três noites, voando em 01.02 (Transavia de Orly ou easyJet); cerca de €145 a mais</dd>
+      </dl>
+    </div>
+    <div class="days">
+      <div class="day"><div class="date"><b>01.02</b>segunda</div><div class="dbody"><div class="dhead"><span class="place">Paris</span></div><p>Último dia em Paris, com as malas prontas.</p></div></div>
+      <div class="day"><div class="date"><b>02.02</b>terça</div><div class="dbody"><div class="dhead"><span class="place">Paris → Edimburgo</span><span class="chip">voo</span></div><p>RER B até o CDG e voo de manhã. Bonde do aeroporto ao centro (£7,90 por pessoa). Tarde na Royal Mile e no castelo (£23,50 online); pub à noite.</p></div></div>
+      <div class="day"><div class="date"><b>03.02</b>quarta</div><div class="dbody"><div class="dhead"><span class="place">Edimburgo</span></div><p>Arthur's Seat cedo, se o tempo deixar, Museu Nacional da Escócia (grátis), Grassmarket, Victoria Street e Scotch Whisky Experience. Holyrood fecha às terças e quartas no inverno.</p></div></div>
+      <div class="day"><div class="date"><b>04.02</b>quinta</div><div class="dbody"><div class="dhead"><span class="place">Edimburgo → Londres</span><span class="chip train">trem</span></div><p>Holyrood de manhã (abre 9h30) e Lumo das 11:25, chegando a King's Cross às 15:45. Ou o das 08:26, chegando às 12:46.</p></div></div>
+    </div>
+  </div>
+
   </div>
   <figure class="mapbox">
     <svg id="map" role="img" aria-label="Mapa com Paris, Londres e a opção selecionada para o miolo" viewBox="0 0 360 420"></svg>
     <div class="maplegend">
       <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="6 3"/></svg>trem</span>
+      <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="var(--muted)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/></svg>avião</span>
     </div>
     <figcaption class="muted small">Em destaque, a opção selecionada. Trajetos ilustrativos; Lisboa fica fora do mapa.</figcaption>
   </figure>
@@ -413,14 +439,14 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
 
   <div class="tablewrap">
     <table>
-      <thead><tr><th></th><th>A · Estrasburgo</th><th>B · Bruges e Gent</th><th>C · Amsterdam</th><th>D · Tudo em Paris</th></tr></thead>
+      <thead><tr><th></th><th>A · Estrasburgo</th><th>B · Bruges e Gent</th><th>C · Amsterdam</th><th>D · Tudo em Paris</th><th>E · Edimburgo</th></tr></thead>
       <tbody>
-        <tr><th>Noites fora de Paris</th><td>2 (ou 1)</td><td>3 (ou 1)</td><td>3</td><td>0</td></tr>
-        <tr><th>Malas</th><td>ficam em Paris</td><td>vão junto</td><td>vão junto</td><td>ficam em Paris</td></tr>
-        <tr><th>Eurostar 04.02</th><td>de Paris, desde £49,50</td><td>de Bruxelas ou Lille, desde £75,50</td><td>de Amsterdam, não consultado</td><td>de Paris, desde £49,50</td></tr>
-        <tr><th>Se Paris até 03.02</th><td>fica corrido</td><td>só Bruges, 1 noite</td><td>não compensa</td><td>funciona igual</td></tr>
-        <tr><th>Clima</th><td>frio, às vezes com neve</td><td>frio e úmido</td><td>frio e ventoso</td><td>frio</td></tr>
-        <tr><th>O que se ganha</th><td>Alsácia e um pé na Alemanha</td><td>duas cidades novas e cerveja belga</td><td>uma capital nova</td><td>descanso, Reims e Chantilly</td></tr>
+        <tr><th>Noites fora de Paris</th><td>2 (ou 1)</td><td>3 (ou 1)</td><td>3</td><td>0</td><td>2 (ou 1 ou 3)</td></tr>
+        <tr><th>Malas</th><td>ficam em Paris</td><td>vão junto</td><td>vão junto</td><td>ficam em Paris</td><td>vão junto, de avião</td></tr>
+        <tr><th>Eurostar 04.02</th><td>de Paris, desde £49,50</td><td>de Bruxelas ou Lille, desde £75,50</td><td>de Amsterdam, não consultado</td><td>de Paris, desde £49,50</td><td>não precisa: trem Edimburgo → Londres, cerca de £68 o casal</td></tr>
+        <tr><th>Se Paris até 03.02</th><td>fica corrido</td><td>só Bruges, 1 noite</td><td>não compensa</td><td>funciona igual</td><td>1 noite, voando em 03.02</td></tr>
+        <tr><th>Clima</th><td>frio, às vezes com neve</td><td>frio e úmido</td><td>frio e ventoso</td><td>frio</td><td>o mais frio, ventoso e escuro</td></tr>
+        <tr><th>O que se ganha</th><td>Alsácia e um pé na Alemanha</td><td>duas cidades novas e cerveja belga</td><td>uma capital nova</td><td>descanso, Reims e Chantilly</td><td>a Escócia, o castelo e o uísque</td></tr>
       </tbody>
     </table>
   </div>
@@ -576,17 +602,19 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
 <script>
 (function(){
   if(!window.d3||!window.topojson)return;
-  var P={PAR:[2.35,48.86],LON:[-0.13,51.51],STR:[7.75,48.58],COL:[7.36,48.08],KEH:[7.81,48.57],BXL:[4.35,50.85],BRG:[3.22,51.21],GNT:[3.72,51.05],LIL:[3.07,50.64],AMS:[4.90,52.37],REI:[4.03,49.26],CHA:[2.47,49.19],ROU:[1.10,49.44]};
-  var N={PAR:'Paris',LON:'Londres',STR:'Estrasburgo',COL:'Colmar',KEH:'Kehl',BXL:'Bruxelas',BRG:'Bruges',GNT:'Gent',LIL:'Lille',AMS:'Amsterdam',REI:'Reims',CHA:'Chantilly',ROU:'Rouen'};
-  var OFF={PAR:[-7,14,'end'],LON:[7,-5,'start'],STR:[-7,-5,'end'],COL:[7,10,'start'],KEH:[7,4,'start'],BXL:[7,4,'start'],BRG:[-7,-4,'end'],GNT:[7,-4,'start'],LIL:[-7,12,'end'],AMS:[7,4,'start'],REI:[7,4,'start'],CHA:[7,-4,'start'],ROU:[-7,4,'end']};
+  var P={PAR:[2.35,48.86],LON:[-0.13,51.51],STR:[7.75,48.58],COL:[7.36,48.08],KEH:[7.81,48.57],BXL:[4.35,50.85],BRG:[3.22,51.21],GNT:[3.72,51.05],LIL:[3.07,50.64],AMS:[4.90,52.37],EDI:[-3.19,55.95],REI:[4.03,49.26],CHA:[2.47,49.19],ROU:[1.10,49.44]};
+  var N={PAR:'Paris',LON:'Londres',STR:'Estrasburgo',COL:'Colmar',KEH:'Kehl',BXL:'Bruxelas',BRG:'Bruges',GNT:'Gent',LIL:'Lille',AMS:'Amsterdam',EDI:'Edimburgo',REI:'Reims',CHA:'Chantilly',ROU:'Rouen'};
+  var OFF={PAR:[-7,14,'end'],LON:[7,-5,'start'],STR:[-7,-5,'end'],COL:[7,10,'start'],KEH:[7,4,'start'],BXL:[7,4,'start'],BRG:[-7,-4,'end'],GNT:[7,-4,'start'],LIL:[-7,12,'end'],AMS:[7,4,'start'],EDI:[7,4,'start'],REI:[7,4,'start'],CHA:[7,-4,'start'],ROU:[-7,4,'end']};
   var plans={
     a:[['PAR','STR'],['STR','COL'],['STR','KEH'],['PAR','LON']],
     b:[['PAR','BXL','BRG'],['BRG','GNT'],['BRG','BXL','LIL','LON']],
     c:[['PAR','BXL','AMS'],['AMS','BXL','LIL','LON']],
-    d:[['PAR','REI'],['PAR','CHA'],['PAR','ROU'],['PAR','LON']]};
-  var stops={a:['STR','COL','KEH'],b:['BXL','BRG','GNT','LIL'],c:['BXL','AMS'],d:['REI','CHA','ROU']};
-  var color={a:'var(--pa)',b:'var(--pb)',c:'var(--pc)',d:'var(--pd)'};
-  var W=360, mp={type:'MultiPoint',coordinates:[[-1.2,47.6],[8.6,47.6],[-1.2,52.8],[8.6,52.8]]};
+    d:[['PAR','REI'],['PAR','CHA'],['PAR','ROU'],['PAR','LON']],
+    e:[['EDI','LON']]};
+  var flights={e:[['PAR','EDI']]};
+  var stops={a:['STR','COL','KEH'],b:['BXL','BRG','GNT','LIL'],c:['BXL','AMS'],d:['REI','CHA','ROU'],e:['EDI']};
+  var color={a:'var(--pa)',b:'var(--pb)',c:'var(--pc)',d:'var(--pd)',e:'var(--pe)'};
+  var W=360, mp={type:'MultiPoint',coordinates:[[-4.3,47.6],[8.6,47.6],[-4.3,56.4],[8.6,56.4]]};
   var proj=d3.geoConicConformal().parallels([47,53]).rotate([-3.5,0]).fitWidth(W,mp);
   var path=d3.geoPath(proj), H=Math.ceil(path.bounds(mp)[1][1]);
   var svg=d3.select('#map').attr('viewBox','0 0 '+W+' '+H);
@@ -602,6 +630,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-si
     if(!plans[id])id='a';
     gR.selectAll('*').remove();gD.selectAll('*').remove();gL.selectAll('*').remove();
     plans[id].forEach(function(s){seg(s,color[id],2.8);});
+    (flights[id]||[]).forEach(function(s){gR.append('path').attr('d',d3.line()(s.map(xy))).attr('class','rt').style('stroke',color[id]).attr('stroke-width',2.2).attr('stroke-linecap','round').attr('stroke-dasharray','1 5');});
     stops[id].forEach(function(k){dot(k,color[id],3.6);label(k,false);});
     ['PAR','LON'].forEach(function(k){dot(k,'var(--route)',4.6);label(k,true);});
   }
