@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paris, Londres e Lisboa</title>
+<meta name="description" content="Roteiro de 25 de janeiro a 10 de fevereiro de 2027: Paris, o miolo em aberto, Londres e Lisboa.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B1B19'/%3E%3Cpath d='M7 21l18-10M9 14l4 2M17 22l2 4' stroke='%23E9B44C' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: cartão de embarque no topo, colagem de fotos, linha do tempo por dia, planos como canhotos de bilhete com mapa fixo ao lado */
+:root{
+  color-scheme:light;
+  --bg:#F3EFE7; --paper:#FBF9F4; --ink:#1B1B19; --muted:#6E6A61; --line:#DDD6C8;
+  --sun:#E9B44C; --gold:#B39262;
+  --pa:#2F6B4F; --pb:#C4572E; --pc:#2C5D8F; --pd:#8A5A9E; --route:#1B1B19;
+  --sea:#DCE4E3; --land:#FBF9F4; --border:#CBC3B2;
+  --car:#2F6B4F; --train:#2C5D8F; --plane:#9A7436; --gold-soft:#ECE5D7;
+  --display:"Bricolage Grotesque", "Avenir Next", "Helvetica Neue", sans-serif;
+  --body:"Instrument Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;padding-inline:16px;padding-block:0 72px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1}
+h2{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;letter-spacing:-.03em}
+h3{font-size:1.4rem;font-weight:600;letter-spacing:-.015em;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:.8rem}
+section{display:grid;gap:24px;padding-block:72px 0}
+section > div:first-child{display:grid;gap:10px}
+
+/* topo */
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:22px;font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-block:28px 12px}
+.hero > *{min-width:0}
+.hero h1{font-size:clamp(3.4rem,10vw,7.6rem);font-weight:800;letter-spacing:-.055em;line-height:.86}
+.hero h1 span{display:block;color:var(--pb)}
+.hero .lede{margin-top:22px;max-width:46ch;font-size:1.1rem;color:#3D3B36}
+.collage{position:relative;aspect-ratio:1/0.92;max-width:100%}
+.collage figure{position:absolute;margin:0;background:#fff;padding:8px 8px 30px;border-radius:4px;box-shadow:0 14px 34px -14px rgba(27,27,25,.45);transition:transform .4s ease}
+.collage figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.collage figcaption{position:absolute;bottom:7px;left:10px;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.collage .p1{width:46%;left:2%;top:8%;transform:rotate(-7deg)}
+.collage .p2{width:44%;left:30%;top:0;transform:rotate(3deg);z-index:2}
+.collage .p3{width:42%;right:0;top:26%;transform:rotate(9deg)}
+.collage:hover .p1{transform:rotate(-10deg) translate(-8px,4px)}
+.collage:hover .p3{transform:rotate(12deg) translate(8px,6px)}
+
+/* cartão de embarque */
+.pass{margin-top:36px;display:grid;grid-template-columns:1fr auto;background:var(--ink);color:var(--paper);border-radius:var(--r);overflow:hidden;position:relative}
+.pass-main{padding:24px 28px;display:grid;gap:20px;min-width:0}
+.pass-row{display:flex;flex-wrap:wrap;gap:18px 36px;align-items:flex-end}
+.pass .lbl{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#A9A397;margin-bottom:4px}
+.pass .val{font-family:var(--mono);font-size:1rem;font-weight:500}
+.pass .iata{font-family:var(--display);font-size:clamp(2.6rem,7vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:.9}
+.pass .arrow{font-size:1.6rem;color:var(--sun);padding-bottom:10px}
+.pass-stub{border-left:2px dashed #4A4843;padding:24px 28px;display:grid;align-content:center;gap:4px;text-align:center;background:#24241F}
+.pass-stub .big{font-family:var(--display);font-size:3.4rem;font-weight:800;line-height:.9;color:var(--sun)}
+.pass::before,.pass::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--bg);right:calc(var(--stubw,150px) - 11px)}
+.pass::before{top:-11px}.pass::after{bottom:-11px}
+.bars{height:30px;background:repeating-linear-gradient(90deg,var(--paper) 0 2px,transparent 2px 4px,var(--paper) 4px 5px,transparent 5px 9px,var(--paper) 9px 12px,transparent 12px 14px);opacity:.85;margin-top:8px}
+
+/* faixa de rota */
+.route{overflow-x:auto;margin-top:28px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px 22px 18px}
+.route ol{list-style:none;margin:0;padding:0;display:flex;align-items:center;min-width:760px}
+.route li{display:flex;align-items:center;flex:1}
+.route li:last-child{flex:0}
+.stop{display:grid;justify-items:center;gap:2px;min-width:62px}
+.stop .code{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.stop .nm{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.stop.var .code{background:linear-gradient(90deg,var(--pa),var(--pb),var(--pc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.leg{flex:1;height:0;border-top:2px dotted var(--plane);position:relative;margin-inline:6px}
+.leg.train{border-top:2px dashed var(--train)} .leg.car{border-top:2px solid var(--gold)}
+.leg span{position:absolute;top:-1.5rem;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+/* linha do tempo */
+.days{display:grid;position:relative}
+.days::before{content:"";position:absolute;left:47px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 11px)}
+.day{display:grid;grid-template-columns:96px 1fr;gap:6px 22px;padding-block:14px;position:relative}
+.date{font-family:var(--mono);font-size:.72rem;line-height:1.3;text-align:center;justify-self:center;background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:6px 8px;width:88px;position:relative;z-index:1;align-self:start;color:var(--muted)}
+.date b{display:block;font-family:var(--display);font-size:1.35rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.date br{display:none}
+.date .n{display:block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
+.dbody{display:grid;gap:7px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.place{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-.01em}
+.chip{font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:99px;color:#fff;background:var(--muted)}
+.chip.plane{background:var(--plane)} .chip.train{background:var(--train)} .chip.car{background:var(--car)} .chip.sleep{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.tip{font-size:.88rem;color:#57534B;background:#F5EEDD;border-radius:10px;padding:9px 12px}
+
+/* planos */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tab{appearance:none;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:var(--r);padding:16px 18px 18px;cursor:pointer;display:grid;gap:6px;transition:transform .2s ease, box-shadow .2s ease}
+#tab-a{--c:var(--pa)} #tab-b{--c:var(--pb)} #tab-c{--c:var(--pc)} #tab-d{--c:var(--pd)}
+.tab:hover{transform:translateY(-3px);box-shadow:0 12px 24px -16px rgba(27,27,25,.5)}
+.tab:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.tab[aria-selected="true"]{background:var(--c);color:#fff;border-color:var(--c)}
+.tab[aria-selected="true"] .eyebrow{color:rgba(255,255,255,.75)}
+.tab .t{font-family:var(--display);font-size:1.5rem;font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.tab .s{font-size:.84rem;opacity:.8}
+.panel{display:grid;gap:26px}
+#a{--c:var(--pa)} #b{--c:var(--pb)} #c{--c:var(--pc)} #d{--c:var(--pd)}
+.panel .date{border-color:var(--c)}
+.summary{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.summary > *{min-width:0}
+.summary h3{color:var(--c);font-size:1.7rem;font-weight:800}
+.nights{display:grid;gap:10px}
+.bar{display:flex;height:34px;border-radius:99px;overflow:hidden;font-family:var(--mono);font-size:.68rem;font-weight:500}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;overflow:hidden;border-right:2px solid var(--paper)}
+.bar div:last-child{border-right:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:.92rem;margin:0}
+.kv dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.kv dd{margin:0}
+.planlayout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.planlayout > *{min-width:0}
+.mapbox{position:sticky;top:16px;margin:0;display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+#map{width:100%;height:auto;display:block;border-radius:9px;background:var(--sea)}
+#map .land{fill:var(--land);stroke:var(--border);stroke-width:.6}
+#map .rt{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#map .lbl{font-family:var(--body);font-size:11px;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px}
+#map .lbl.big{font-family:var(--display);font-weight:800;font-size:13px}
+.maplegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--muted);padding-inline:4px}
+.maplegend svg{vertical-align:middle;margin-right:5px}
+.mapbox figcaption{padding-inline:4px}
+
+/* fotos */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.gallery figure{margin:0;display:grid;gap:6px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:var(--gold-soft);transition:transform .35s ease, filter .35s ease;filter:saturate(.92)}
+.gallery figure:hover img{transform:scale(1.025);filter:saturate(1.08)}
+.gallery figcaption{font-size:.8rem;color:var(--muted)}
+.gallery figcaption b{color:var(--ink);font-weight:600}
+
+/* chuva */
+.rain{display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.rainhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:4px}
+.rainhead .muted{font-size:.8rem}
+.rrow{display:grid;grid-template-columns:130px 1fr 130px;gap:12px;align-items:center;font-size:.9rem}
+.rtrack{height:14px;background:var(--gold-soft);border-radius:99px;overflow:hidden}
+.rfill{height:100%;background:var(--pc);border-radius:99px}
+.rv{font-family:var(--mono);font-size:.78rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.rv b{color:var(--ink);font-weight:600}
+
+/* comparativo e checklist */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.92rem}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td,tr:last-child th{border-bottom:0}
+thead th{font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:-.015em}
+thead th:nth-child(2){color:var(--pa)} thead th:nth-child(3){color:var(--pb)} thead th:nth-child(4){color:var(--pc)} thead th:nth-child(5){color:var(--pd)}
+tbody th{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2 > *{min-width:0;display:grid;gap:12px;align-content:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+ul.clean{margin:0;padding-left:1.1em;display:grid;gap:9px}
+ul.clean li::marker{color:var(--pb)}
+.weather{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.w{border-radius:var(--r);padding:14px 16px;display:grid;gap:2px;background:var(--ink);color:var(--paper)}
+.w .c{font-size:.78rem;color:#A9A397;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.w .t{font-family:var(--display);font-size:1.5rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);display:grid;gap:8px}
+.credits{font-size:.72rem;line-height:1.55}
+
+@media (max-width:960px){.planlayout{grid-template-columns:1fr}.mapbox{position:static;max-width:560px}}
+@media (max-width:1000px){.tabs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:18px}
+  .collage{max-width:440px;width:100%;justify-self:center}
+  .tabs{grid-template-columns:1fr}
+  .summary,.grid2{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .top nav{display:none}
+  .pass{grid-template-columns:1fr}
+  .pass-stub{border-left:0;border-top:2px dashed #4A4843;grid-auto-flow:column;justify-content:space-between;align-items:center;text-align:left}
+  .pass::before,.pass::after{display:none}
+  .pass-stub{width:auto!important}
+  .pass-stub .bars{display:none}
+  .pass-main{padding:22px}
+  .pass-row{gap:16px 20px}
+  .pass-row > div{flex:1 1 40%}
+  .pass .arrow{display:none}
+  .days::before{display:none}
+  .day{grid-template-columns:1fr;gap:8px}
+  .date{justify-self:start;width:auto;display:flex;gap:8px;align-items:baseline;padding:4px 10px}
+  .date b{font-size:1.05rem}
+  .rrow{grid-template-columns:100px 1fr}.rv{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){.panel{animation:fade .3s ease-out}@keyframes fade{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <span>Paris · Londres · Lisboa · 2027</span>
+  <nav aria-label="Seções"><a href="#paris">Paris</a><a href="#miolo">Miolo</a><a href="#londres">Londres</a><a href="#lisboa">Lisboa</a><a href="#voos">Voo para Lisboa</a><a href="#pendencias">Pendências</a></nav>
+</div>
+
+<header class="hero">
+  <div>
+    <span class="eyebrow">Bárbara · Luiz Eduardo · 25.01 a 10.02.2027</span>
+    <h1 style="margin-top:14px">Paris, Londres<span>e Lisboa.</span></h1>
+    <p class="lede">Chegada e volta por Lisboa, pela TAP, e o voo para Paris já comprado. Paris vem primeiro, com o PSG no dia 27. Londres começa em 04.02 e o fim é em Lisboa. Paris vai até 01.02 ou 03.02. Falta decidir o que vem entre a saída de Paris e o Eurostar de 04.02, e o dia do voo de Londres para Lisboa.</p>
+  </div>
+  <div class="gallery">
+    <figure><img src="img/paris.jpg" alt="Paris: Torre Eiffel vista do Trocadéro"><figcaption><b>Paris</b> · 26.01 a 01 ou 03.02</figcaption></figure>
+    <figure><img src="img/london.jpg" alt="Londres: Tower Bridge ao anoitecer"><figcaption><b>Londres</b> · 04 a 08.02</figcaption></figure>
+  </div>
+</header>
+
+<div class="pass">
+  <div class="pass-main">
+    <div class="pass-row">
+      <div><span class="lbl">De</span><span class="iata">FLN</span></div>
+      <span class="arrow" aria-hidden="true">✈</span>
+      <div><span class="lbl">Para</span><span class="iata">LIS</span></div>
+      <div><span class="lbl">TAP</span><span class="val">direto</span></div>
+    </div>
+    <div class="pass-row">
+      <div><span class="lbl">Ida · TP 110</span><span class="val">Seg 25 JAN 21:25 → Ter 26 JAN 10:55</span></div>
+      <div><span class="lbl">Volta · TP 109</span><span class="val">Qua 10 FEV 10:55 → 18:40</span></div>
+    </div>
+    <div class="pass-row">
+      <div><span class="lbl">LIS → ORY · TP 438</span><span class="val">Ter 26 JAN 16:15 → 19:45 · T1 nos dois aeroportos</span></div>
+      <div><span class="lbl">Malas no TP 438</span><span class="val">1 pelo cartão TAP BTG · 1 a comprar</span></div>
+    </div>
+  </div>
+  <div class="pass-stub" style="width:170px">
+    <span class="lbl">Em terra</span>
+    <span class="big">15</span>
+    <span class="lbl">noites</span>
+    <div class="bars" aria-hidden="true"></div>
+  </div>
+</div>
+
+<nav class="route" aria-label="Rota geral">
+  <ol>
+    <li><div class="stop"><span class="code">FLN</span><span class="nm">Florianópolis</span></div><div class="leg plane"><span>TP 110</span></div></li>
+    <li><div class="stop"><span class="code">LIS</span><span class="nm">conexão</span></div><div class="leg plane"><span>TP 438</span></div></li>
+    <li><div class="stop"><span class="code">PAR</span><span class="nm">26.01 a 01 ou 03.02</span></div><div class="leg train"><span>trem</span></div></li>
+    <li><div class="stop var"><span class="code">???</span><span class="nm">até 04.02</span></div><div class="leg train"><span>Eurostar</span></div></li>
+    <li><div class="stop"><span class="code">LON</span><span class="nm">04 a 07 ou 08.02</span></div><div class="leg plane"><span>voo</span></div></li>
+    <li><div class="stop"><span class="code">LIS</span><span class="nm">até 10.02</span></div><div class="leg plane"><span>TP 109</span></div></li>
+    <li><div class="stop"><span class="code">FLN</span><span class="nm">casa</span></div></li>
+  </ol>
+</nav>
+
+<section id="paris">
+  <div><span class="eyebrow">26.01 a 01.02 ou 03.02 · na casa do Vinícius, que sai de Paris em 31.01</span><h2>Paris</h2>
+  <p class="muted" style="max-width:64ch">Seis noites, até 01.02, ou oito, até 03.02. Os soldes vão até 02.02. Depois de 31.01, vocês seguem sozinhos na casa do Vinícius, que continua como base nas opções que voltam para Paris.</p></div>
+  <div class="days">
+    <div class="day"><div class="date"><b>26.01</b>terça<br><span class="n">dia 1</span></div><div class="dbody">
+      <div class="dhead"><span class="place">Lisboa → Paris</span><span class="chip plane">TP 438</span></div>
+      <p>Pouso em Lisboa às 10:55, imigração Schengen (registro EES) e TP 438 às 16:15, com chegada a Orly às 19:45. À noite, casa do Vinícius e Canal Saint-Martin (BBP Canal ou Paname Brewing).</p>
+      <p class="tip">Check-in do TP 438 fecha às 15:15. A mala grátis do cartão TAP BTG precisa ser escolhida no check-in online; a segunda mala se compra em Gerenciar reserva.</p>
+    </div></div>
+    <div class="day"><div class="date"><b>27.01</b>quarta<br><span class="n">dia 2</span></div><div class="dbody">
+      <div class="dhead"><span class="place">Île de la Cité, oeste de Paris e PSG</span></div>
+      <p>Notre-Dame (horário gratuito com reserva), Conciergerie, Panthéon e Jardim de Luxemburgo. À tarde, Fondation Louis Vuitton e Arco do Triunfo. À noite, <b>PSG x Galatasaray</b>, às 21h, no Parc des Princes (bloco 109, ingressos comprados).</p>
+    </div></div>
+    <div class="day"><div class="date"><b>28.01</b>quinta<br><span class="n">dia 3</span></div><div class="dbody">
+      <div class="dhead"><span class="place">Bastille, Orangerie, Orsay e Saint-Germain</span></div>
+      <p>Marché Bastille, Place des Vosges, Octobre Éditions e Uniqlo do Marais. Concorde, Orangerie e Orsay (aberto até a noite às quintas). Café de Flore, TASCHEN, BonneGueule e La Robe &amp; La Mousse.</p>
+    </div></div>
+    <div class="day"><div class="date"><b>29.01</b>sexta<br><span class="n">dia 4</span></div><div class="dbody">
+      <div class="dhead"><span class="place">Madeleine, Opéra, soldes e Montmartre</span></div>
+      <p>Ópera Garnier e soldes em Haussmann (Galeries Lafayette, Uniqlo Opéra). Suitsupply Rue de la Paix, Octobre Éditions e Galerie Vivienne. Sacré-Cœur, jantar no Pink Mamma, Mikkeller Paris e BBP Pigalle.</p>
+    </div></div>
+    <div class="day"><div class="date"><b>30.01</b>sábado<br><span class="n">dia 5</span></div><div class="dbody">
+      <div class="dhead"><span class="place">Rodin, Invalides e Marais</span></div>
+      <p>Musée Rodin, Invalides, Ponte Alexandre III e Grand Palais. Almoço no Marché des Enfants Rouges e BonneGueule (Rue Commines). Les Cuves de Fauve à noite.</p>
+    </div></div>
+    <div class="day"><div class="date"><b>31.01</b>domingo<br><span class="n">dia 6</span></div><div class="dbody">
+      <div class="dhead"><span class="place">Marché Bastille e lojas de domingo</span></div>
+      <p>Segundo dia de mercado na Bastille. Octobre Éditions, BonneGueule (Rue Madame, à tarde) e Uniqlo do Marais abrem no domingo; a Suitsupply fecha. Canal Saint-Martin à noite (BBP Canal ou Paname Brewing). Vinícius sai de Paris.</p>
+    </div></div>
+    <div class="day"><div class="date"><b>01.02</b>segunda<br><span class="n">dia 7</span></div><div class="dbody">
+      <div class="dhead"><span class="place">Último dia certo em Paris</span></div>
+      <p>Na segunda fecham Orsay, Rodin, Grand Palais, Carnavalet e o Marché des Enfants Rouges: bom dia para Louvre, Galerie Vivienne e o que sobrou das compras. Ou o primeiro dia da opção escolhida para o miolo.</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="miolo">
+  <div><span class="eyebrow">01.02 a 04.02 · escolher um</span><h2>O miolo</h2>
+  <p class="muted" style="max-width:64ch">Quatro caminhos entre a saída de Paris e o Eurostar de 04.02. Os planos abaixo partem de Paris em 01.02; se ficarem em Paris até 03.02, sobra uma noite, e cada opção diz o que muda. Os preços do Eurostar são por pessoa, em classe Standard, consultados em 16.12.2026, e tendem a subir. Os tempos de trem são aproximados.</p></div>
+  <div class="tabs" role="tablist" aria-label="Opções para o miolo">
+    <button class="tab" role="tab" id="tab-a" aria-controls="a" aria-selected="true"><span class="eyebrow">Opção A</span><span class="t">Estrasburgo</span><span class="s">2 noites com mochila e volta a Paris</span></button>
+    <button class="tab" role="tab" id="tab-b" aria-controls="b" aria-selected="false"><span class="eyebrow">Opção B</span><span class="t">Bruges e Gent</span><span class="s">Bélgica a caminho de Londres</span></button>
+    <button class="tab" role="tab" id="tab-c" aria-controls="c" aria-selected="false"><span class="eyebrow">Opção C</span><span class="t">Amsterdam</span><span class="s">3 noites e Eurostar direto</span></button>
+    <button class="tab" role="tab" id="tab-d" aria-controls="d" aria-selected="false"><span class="eyebrow">Opção D</span><span class="t">Tudo em Paris</span><span class="s">base fixa e bate-voltas</span></button>
+  </div>
+
+  <div class="planlayout">
+  <div class="panels">
+
+  <div class="panel" role="tabpanel" id="a" aria-labelledby="tab-a">
+    <div class="summary">
+      <div class="nights">
+        <h3>Alsácia sem carregar as malas</h3>
+        <p class="muted">As malas grandes ficam na casa do Vinícius. Vocês vão de TGV (cerca de 1h50) com mochila, dormem duas noites e voltam a Paris, de onde sai o Eurostar mais barato.</p>
+        <div class="bar" aria-label="Noites: Estrasburgo 2, Paris 1"><div style="flex:2;background:var(--pa)">Estrasburgo 2</div><div style="flex:1;background:var(--ink)">Paris 1</div></div>
+      </div>
+      <dl class="kv">
+        <dt>Trens</dt><dd>TGV Paris ↔ Estrasburgo e TER até Colmar (cerca de 30 min)</dd>
+        <dt>Eurostar 04.02</dt><dd>de Paris, a partir de £49,50</dd>
+        <dt>Contra</dt><dd>dois TGVs a mais e um dia a mais de deslocamento</dd>
+        <dt>Se até 03.02</dt><dd>uma noite só em Estrasburgo e TGV cedo em 04.02 para pegar o Eurostar em Paris; fica corrido</dd>
+      </dl>
+    </div>
+    <div class="days">
+      <div class="day"><div class="date"><b>01.02</b>segunda</div><div class="dbody"><div class="dhead"><span class="place">Paris → Estrasburgo</span><span class="chip train">TGV</span></div><p>Trem de manhã. Petite France, catedral e relógio astronômico, Grande Île e winstubs à noite.</p></div></div>
+      <div class="day"><div class="date"><b>02.02</b>terça</div><div class="dbody"><div class="dhead"><span class="place">Colmar e Kehl</span><span class="chip train">trem</span></div><p>Bate-volta a Colmar (Petite Venise). Na volta, Kehl, na Alemanha, do outro lado do Reno, pelo bonde ou a pé pela ponte de pedestres.</p></div></div>
+      <div class="day"><div class="date"><b>03.02</b>quarta</div><div class="dbody"><div class="dhead"><span class="place">Estrasburgo → Paris</span><span class="chip train">TGV</span></div><p>Manhã livre em Estrasburgo e TGV à tarde. Última noite em Paris.</p></div></div>
+      <div class="day"><div class="date"><b>04.02</b>quinta</div><div class="dbody"><div class="dhead"><span class="place">Paris → Londres</span><span class="chip train">Eurostar</span></div><p>Gare du Nord pela manhã. Há vários horários a £49,50, como 08:42 → 10:00.</p></div></div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="b" aria-labelledby="tab-b" hidden>
+    <div class="summary">
+      <div class="nights">
+        <h3>Canais, cerveja belga e saída pela Bélgica</h3>
+        <p class="muted">Bruges como base, com Gent a 25 minutos de trem. Bruxelas, que vocês já conhecem, fica só como troca de trem. As malas vão junto, porque não há volta a Paris.</p>
+        <div class="bar" aria-label="Noites: Bruges 3"><div style="flex:3;background:var(--pb)">Bruges 3</div></div>
+      </div>
+      <dl class="kv">
+        <dt>Trens</dt><dd>Paris → Bruxelas (cerca de 1h20) e Bruxelas → Bruges (cerca de 1h)</dd>
+        <dt>Eurostar 04.02</dt><dd>de Bruxelas-Midi ou Lille, de £75,50 a £185; em 03.02, a partir de £49,50</dd>
+        <dt>Contra</dt><dd>Eurostar mais caro que de Paris e malas em todos os trens</dd>
+        <dt>Se até 03.02</dt><dd>uma noite em Bruges, chegando em 03.02 à tarde, e Eurostar por Bruxelas em 04.02; Gent sai</dd>
+      </dl>
+    </div>
+    <div class="days">
+      <div class="day"><div class="date"><b>01.02</b>segunda</div><div class="dbody"><div class="dhead"><span class="place">Paris → Bruges</span><span class="chip train">trem</span></div><p>Troca em Bruxelas-Midi. Markt, Belfort e canais à tarde. Cerveja no 't Brugs Beertje.</p></div></div>
+      <div class="day"><div class="date"><b>02.02</b>terça</div><div class="dbody"><div class="dhead"><span class="place">Gent</span><span class="chip train">trem</span></div><p>Bate-volta: Gravensteen, Graslei e Korenlei, e a catedral de São Bavão, com o Retábulo de Gent.</p></div></div>
+      <div class="day"><div class="date"><b>03.02</b>quarta</div><div class="dbody"><div class="dhead"><span class="place">Bruges</span></div><p>Cervejaria De Halve Maan, Begijnhof e Minnewater. Ou: dormir em Lille e pegar o Eurostar de lá.</p></div></div>
+      <div class="day"><div class="date"><b>04.02</b>quinta</div><div class="dbody"><div class="dhead"><span class="place">Bruges → Londres</span><span class="chip train">Eurostar</span></div><p>Trem até Bruxelas-Midi e Eurostar, sem dormir em Lille: os trens e os preços são os mesmos. O das 14:56 (£95,50) dá uma manhã tranquila; o das 17:56 é o mais barato (£75,50).</p></div></div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="c" aria-labelledby="tab-c" hidden>
+    <div class="summary">
+      <div class="nights">
+        <h3>Uma cidade grande a mais</h3>
+        <p class="muted">Três noites em Amsterdam e Eurostar direto para Londres. Fevereiro é frio e venta muito perto dos canais, mas os museus ajudam nos dias ruins.</p>
+        <div class="bar" aria-label="Noites: Amsterdam 3"><div style="flex:3;background:var(--pc)">Amsterdam 3</div></div>
+      </div>
+      <dl class="kv">
+        <dt>Trens</dt><dd>Eurostar Paris → Amsterdam (cerca de 3h20)</dd>
+        <dt>Eurostar 04.02</dt><dd>Amsterdam → Londres direto (cerca de 4h); preço não consultado</dd>
+        <dt>Contra</dt><dd>trechos mais longos e caros, com malas, e o pior clima das quatro</dd>
+        <dt>Se até 03.02</dt><dd>não compensa: uma noite só para mais de sete horas de trem</dd>
+      </dl>
+    </div>
+    <div class="days">
+      <div class="day"><div class="date"><b>01.02</b>segunda</div><div class="dbody"><div class="dhead"><span class="place">Paris → Amsterdam</span><span class="chip train">Eurostar</span></div><p>Chegada à tarde. Canais, Jordaan e Brouwerij 't IJ, ao lado do moinho.</p></div></div>
+      <div class="day"><div class="date"><b>02.02</b>terça</div><div class="dbody"><div class="dhead"><span class="place">Museumplein</span></div><p>Rijksmuseum e Museu Van Gogh, ambos com horário marcado. Vondelpark e De Pijp à tarde.</p></div></div>
+      <div class="day"><div class="date"><b>03.02</b>quarta</div><div class="dbody"><div class="dhead"><span class="place">Centro e Noord</span></div><p>Casa de Anne Frank (ingressos esgotam cedo), Nine Streets e balsa grátis para Noord.</p></div></div>
+      <div class="day"><div class="date"><b>04.02</b>quinta</div><div class="dbody"><div class="dhead"><span class="place">Amsterdam → Londres</span><span class="chip train">Eurostar</span></div><p>Eurostar direto de Amsterdam Centraal.</p></div></div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="d" aria-labelledby="tab-d" hidden>
+    <div class="summary">
+      <div class="nights">
+        <h3>Sem trocar de casa</h3>
+        <p class="muted">Ficam na casa do Vinícius até 04.02, com bate-voltas e o que não coube em Paris. É a opção mais barata e a mais tranquila com as malas.</p>
+        <div class="bar" aria-label="Noites: Paris 3"><div style="flex:3;background:var(--pd)">Paris 3</div></div>
+      </div>
+      <dl class="kv">
+        <dt>Bate-voltas</dt><dd>Reims (cerca de 45 min de TGV), Chantilly (cerca de 25 min) e Rouen (cerca de 1h10)</dd>
+        <dt>Eurostar 04.02</dt><dd>de Paris, a partir de £49,50</dd>
+        <dt>Contra</dt><dd>não há cidade nova para dormir, e Giverny fica fechada no inverno</dd>
+        <dt>Se até 03.02</dt><dd>é a própria opção: só muda o número de bate-voltas</dd>
+      </dl>
+    </div>
+    <div class="days">
+      <div class="day"><div class="date"><b>01.02</b>segunda</div><div class="dbody"><div class="dhead"><span class="place">Reims</span><span class="chip train">TGV</span></div><p>Catedral e caves de champanhe (Taittinger, Veuve Clicquot ou Pommery), com reserva. Na segunda, vários museus de Paris fecham, então este é o dia de sair.</p></div></div>
+      <div class="day"><div class="date"><b>02.02</b>terça</div><div class="dbody"><div class="dhead"><span class="place">Paris: último dia dos soldes</span></div><p>Louvre e o que faltou das compras.</p></div></div>
+      <div class="day"><div class="date"><b>03.02</b>quarta</div><div class="dbody"><div class="dhead"><span class="place">Chantilly ou Rouen</span><span class="chip train">trem</span></div><p>Castelo de Chantilly e suas cavalariças, ou a catedral e o centro medieval de Rouen.</p></div></div>
+      <div class="day"><div class="date"><b>04.02</b>quinta</div><div class="dbody"><div class="dhead"><span class="place">Paris → Londres</span><span class="chip train">Eurostar</span></div><p>Gare du Nord pela manhã. Há vários horários a £49,50.</p></div></div>
+    </div>
+  </div>
+
+  </div>
+  <figure class="mapbox">
+    <svg id="map" role="img" aria-label="Mapa com Paris, Londres e a opção selecionada para o miolo" viewBox="0 0 360 420"></svg>
+    <div class="maplegend">
+      <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="6 3"/></svg>trem</span>
+    </div>
+    <figcaption class="muted small">Em destaque, a opção selecionada. Trajetos ilustrativos; Lisboa fica fora do mapa.</figcaption>
+  </figure>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th></th><th>A · Estrasburgo</th><th>B · Bruges e Gent</th><th>C · Amsterdam</th><th>D · Tudo em Paris</th></tr></thead>
+      <tbody>
+        <tr><th>Noites fora de Paris</th><td>2 (ou 1)</td><td>3 (ou 1)</td><td>3</td><td>0</td></tr>
+        <tr><th>Malas</th><td>ficam em Paris</td><td>vão junto</td><td>vão junto</td><td>ficam em Paris</td></tr>
+        <tr><th>Eurostar 04.02</th><td>de Paris, desde £49,50</td><td>de Bruxelas ou Lille, desde £75,50</td><td>de Amsterdam, não consultado</td><td>de Paris, desde £49,50</td></tr>
+        <tr><th>Se Paris até 03.02</th><td>fica corrido</td><td>só Bruges, 1 noite</td><td>não compensa</td><td>funciona igual</td></tr>
+        <tr><th>Clima</th><td>frio, às vezes com neve</td><td>frio e úmido</td><td>frio e ventoso</td><td>frio</td></tr>
+        <tr><th>O que se ganha</th><td>Alsácia e um pé na Alemanha</td><td>duas cidades novas e cerveja belga</td><td>uma capital nova</td><td>descanso, Reims e Chantilly</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="londres">
+  <div><span class="eyebrow">04.02 a 07 ou 08.02 · com Gustavo e Lucas, em Hackney · a confirmar</span><h2>Londres</h2></div>
+  <div class="days">
+    <div class="day"><div class="date"><b>04.02</b>quinta</div><div class="dbody">
+      <div class="dhead"><span class="place">Chegada e Hackney</span><span class="chip train">Eurostar</span></div>
+      <p>Chegada em St Pancras: King's Cross (Plataforma 9¾) e Coal Drops Yard, ao lado. Overground até Hackney. À noite, um pub do bairro.</p>
+      <p class="tip">A saída da União Europeia (EES) e a entrada no Reino Unido são feitas na estação de partida, antes do embarque. Chegar cedo.</p>
+    </div></div>
+    <div class="day"><div class="date"><b>05.02</b>sexta</div><div class="dbody">
+      <div class="dhead"><span class="place">British Museum, Barbour e Soho</span></div>
+      <p>British Museum às 10h e Harry Potter Shop da Oxford St. <b>Barbour</b> (71–77 Regent St), Jermyn St, Suitsupply e Uniqlo. House of MinaLima, The French House e jantar no Kiln.</p>
+    </div></div>
+    <div class="day"><div class="date"><b>06.02</b>sábado</div><div class="dbody">
+      <div class="dhead"><span class="place">Westminster, Kensington e Little Venice</span></div>
+      <p>Churchill War Rooms e Abadia de Westminster. Peggy Porschen e Japan House. Little Venice no fim da tarde, Neal's Yard e The Barbary.</p>
+    </div></div>
+    <div class="day"><div class="date"><b>07.02</b>domingo</div><div class="dbody">
+      <div class="dhead"><span class="place">Columbia Road, East London e Shard</span></div>
+      <p>Columbia Road Flower Market e Brick Lane (só aos domingos), Spitalfields e Shoreditch. The Shard no pôr do sol (cerca de 16h50) e Bermondsey Beer Mile.</p>
+      <p class="tip">Se o voo para Lisboa for no domingo, este dia sai do roteiro.</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="lisboa">
+  <div><span class="eyebrow">07 ou 08.02 a 10.02 · a confirmar</span><h2>Lisboa</h2></div>
+  <div class="days">
+    <div class="day"><div class="date"><b>07.02</b>domingo</div><div class="dbody">
+      <div class="dhead"><span class="place">Só se o voo for no domingo</span><span class="chip plane">voo</span></div>
+      <p>Chegada, Cais do Sodré, Príncipe Real e Time Out Market. O dia extra vai para Sintra (Pena e Regaleira, com ingressos de horário).</p>
+    </div></div>
+    <div class="day"><div class="date"><b>08.02</b>segunda</div><div class="dbody">
+      <div class="dhead"><span class="place">Castelo, Alfama, Baixa e saldos</span><span class="chip plane">voo</span></div>
+      <p>Voo de manhã. Castelo de São Jorge, miradouros, Sé, Rua Augusta e saldos na Av. da Liberdade e no Chiado. Delirium Café à noite.</p>
+      <p class="tip">Sporting x Rio Ave está marcado para o fim de semana de 07.02, com dia e horário ainda a definir.</p>
+    </div></div>
+    <div class="day"><div class="date"><b>09.02</b>terça</div><div class="dbody">
+      <div class="dhead"><span class="place">Belém e LX Factory</span></div>
+      <p>Jerónimos, Torre de Belém, Padrão dos Descobrimentos e Pastéis de Belém. Belém fecha às segundas, por isso fica na terça.</p>
+    </div></div>
+    <div class="day"><div class="date"><b>10.02</b>quarta</div><div class="dbody">
+      <div class="dhead"><span class="place">Lisboa → Florianópolis</span><span class="chip plane">TP 109</span></div>
+      <p>Aeroporto cedo para validar o tax free da França e de Portugal. Embarque às 10:55.</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="voos">
+  <div><span class="eyebrow">Consultado em 17.12.2026 · Google Voos · preço por pessoa, sem mala despachada</span><h2>Londres → Lisboa</h2>
+  <p class="muted" style="max-width:64ch">Diretos, por ordem de horário. Nas low-cost, as duas malas de 23 kg se pagam à parte. Na TAP, a segunda mala grátis do ano pelo cartão TAP BTG cobre uma delas. De Hackney, Stansted e Heathrow são os aeroportos mais fáceis: o Stansted Express sai de Liverpool Street, e a Elizabeth line vai até Heathrow.</p></div>
+  <div class="grid2">
+    <div>
+      <h3>Domingo, 07.02</h3>
+      <ul class="clean">
+        <li><b>06:20 → 09:10</b> · Ryanair · Stansted · <b>R$ 145</b></li>
+        <li><b>11:35 → 14:25</b> · Ryanair · Stansted · <b>R$ 179</b></li>
+        <li>07:05 → 10:15 · easyJet · Luton · R$ 254</li>
+        <li>20:35 → 23:15 · easyJet · Gatwick · R$ 254</li>
+        <li>16:25 → 19:15 · easyJet · Luton · R$ 276</li>
+        <li>10:40 → 13:25 · TAP · Gatwick · R$ 645</li>
+        <li>TAP · Heathrow · 06:00, 08:15, 12:25, 13:40, 16:30 e 19:55 · R$ 672</li>
+        <li>British Airways · Heathrow · a partir de R$ 940</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Segunda, 08.02</h3>
+      <ul class="clean">
+        <li><b>09:10 → 12:00</b> · Ryanair · Stansted · <b>R$ 230</b></li>
+        <li><b>09:55 → 12:50</b> · easyJet · Gatwick · <b>R$ 254</b></li>
+        <li>16:20 → 19:10 · easyJet · Luton · R$ 381</li>
+        <li>20:20 → 23:00 · easyJet · Gatwick · R$ 417</li>
+        <li>TAP · Heathrow · 06:00, 08:15, 13:40 e 18:30 · R$ 672</li>
+        <li>TAP · Gatwick · 10:40 e 16:35 · R$ 782</li>
+        <li>British Airways · Heathrow · a partir de R$ 940</li>
+      </ul>
+    </div>
+  </div>
+  <p class="tip">Pela manhã de segunda, o Ryanair das 09:10 (R$ 230) e o easyJet das 09:55 (R$ 254) chegam a Lisboa antes do almoço. No domingo, os voos são mais baratos, mas a viagem perde o domingo em Londres (Columbia Road, Brick Lane e Shard).</p>
+</section>
+
+<section id="pendencias">
+  <div><span class="eyebrow">Antes de embarcar</span><h2>Pendências</h2></div>
+  <div class="grid2">
+    <div>
+      <h3>Comprar e reservar</h3>
+      <ul class="clean">
+        <li><b>Segunda mala no TP 438</b> (Lisboa → Paris, 26.01): comprar em Gerenciar reserva. Uma das malas vem pelo cartão TAP BTG, a outra precisa ser comprada.</li>
+        <li>No check-in online do TP 438, escolher a mala do cartão. Ela não é aplicada no balcão.</li>
+        <li>Escolher o miolo e emitir os trens.</li>
+        <li>Eurostar de 04.02: as tarifas sobem rápido.</li>
+        <li>Voo Londres → Lisboa, em 07 ou 08.02, com as malas.</li>
+        <li>Notre-Dame, Orangerie, Pink Mamma e Fondation Louis Vuitton; British Museum, War Rooms, Abadia e Shard; Jerónimos, Pena e Regaleira.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Confirmar e documentos</h3>
+      <ul class="clean">
+        <li>Chegada a Londres em 04.02 com Gustavo e Lucas.</li>
+        <li><b>UK ETA</b>, obrigatório para brasileiros.</li>
+        <li>Seguro viagem com cobertura Schengen e Reino Unido.</li>
+        <li>Registro EES: entrada em Lisboa (26.01), saída na estação do Eurostar (04.02) e nova entrada em Lisboa.</li>
+        <li>Tax free: França e Portugal; o Reino Unido não devolve imposto a turistas.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="display:grid;gap:10px">
+    <h3>Temperatura média</h3>
+    <div class="weather">
+      <div class="w"><span class="c">Paris</span><span class="t">2–8 °C</span></div>
+      <div class="w"><span class="c">Londres</span><span class="t">3–9 °C</span></div>
+      <div class="w"><span class="c">Lisboa</span><span class="t">9–16 °C</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Roteiro de planejamento, atualizado em 17.12.2026. Horários, preços e funcionamento de museus e lojas devem ser confirmados perto da data. O roteiro detalhado está no documento do Google Drive.</p>
+  <p class="credits">Fotos do Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Tower_Bridge_London_Dusk_Feb_2006.jpg" target="_blank" rel="noopener">Londres</a>: Diliff (CC BY-SA 3.0); <a href="https://commons.wikimedia.org/wiki/File:Tour_eiffel_at_sunrise_from_the_trocadero.jpg" target="_blank" rel="noopener">Paris</a>: Tristan Nitot (CC BY-SA 3.0). Mapa: Natural Earth.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var ids=tabs.map(function(t){return t.getAttribute('aria-controls');});
+  function show(id){
+    tabs.forEach(function(t){
+      var on=t.getAttribute('aria-controls')===id;
+      t.setAttribute('aria-selected',on?'true':'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+    window.__plan=id;
+    if(window.setPlanMap)window.setPlanMap(id);
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      var id=t.getAttribute('aria-controls');show(id);
+      try{history.replaceState(null,'','#'+id)}catch(e){}
+    });
+  });
+  var h=(location.hash||'').slice(1);
+  show(ids.indexOf(h)>=0?h:'a');
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+(function(){
+  if(!window.d3||!window.topojson)return;
+  var P={PAR:[2.35,48.86],LON:[-0.13,51.51],STR:[7.75,48.58],COL:[7.36,48.08],KEH:[7.81,48.57],BXL:[4.35,50.85],BRG:[3.22,51.21],GNT:[3.72,51.05],LIL:[3.07,50.64],AMS:[4.90,52.37],REI:[4.03,49.26],CHA:[2.47,49.19],ROU:[1.10,49.44]};
+  var N={PAR:'Paris',LON:'Londres',STR:'Estrasburgo',COL:'Colmar',KEH:'Kehl',BXL:'Bruxelas',BRG:'Bruges',GNT:'Gent',LIL:'Lille',AMS:'Amsterdam',REI:'Reims',CHA:'Chantilly',ROU:'Rouen'};
+  var OFF={PAR:[-7,14,'end'],LON:[7,-5,'start'],STR:[-7,-5,'end'],COL:[7,10,'start'],KEH:[7,4,'start'],BXL:[7,4,'start'],BRG:[-7,-4,'end'],GNT:[7,-4,'start'],LIL:[-7,12,'end'],AMS:[7,4,'start'],REI:[7,4,'start'],CHA:[7,-4,'start'],ROU:[-7,4,'end']};
+  var plans={
+    a:[['PAR','STR'],['STR','COL'],['STR','KEH'],['PAR','LON']],
+    b:[['PAR','BXL','BRG'],['BRG','GNT'],['BRG','BXL','LIL','LON']],
+    c:[['PAR','BXL','AMS'],['AMS','BXL','LIL','LON']],
+    d:[['PAR','REI'],['PAR','CHA'],['PAR','ROU'],['PAR','LON']]};
+  var stops={a:['STR','COL','KEH'],b:['BXL','BRG','GNT','LIL'],c:['BXL','AMS'],d:['REI','CHA','ROU']};
+  var color={a:'var(--pa)',b:'var(--pb)',c:'var(--pc)',d:'var(--pd)'};
+  var W=360, mp={type:'MultiPoint',coordinates:[[-1.2,47.6],[8.6,47.6],[-1.2,52.8],[8.6,52.8]]};
+  var proj=d3.geoConicConformal().parallels([47,53]).rotate([-3.5,0]).fitWidth(W,mp);
+  var path=d3.geoPath(proj), H=Math.ceil(path.bounds(mp)[1][1]);
+  var svg=d3.select('#map').attr('viewBox','0 0 '+W+' '+H);
+  svg.append('rect').attr('width',W).attr('height',H).style('fill','var(--sea)');
+  var gLand=svg.append('g'), gR=svg.append('g'), gD=svg.append('g'), gL=svg.append('g');
+  function xy(k){return proj(P[k]);}
+  function seg(s,col,w){
+    gR.append('path').attr('d',d3.line()(s.map(xy))).attr('class','rt').style('stroke',col).attr('stroke-width',w).attr('stroke-dasharray',(w*2.4)+' '+(w*1.3));
+  }
+  function dot(k,col,r){var p=xy(k);gD.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',r).style('fill',col).style('stroke','var(--land)').attr('stroke-width',1.5);}
+  function label(k,big){var p=xy(k),o=OFF[k]||[7,4,'start'];gL.append('text').attr('class','lbl'+(big?' big':'')).attr('x',p[0]+o[0]).attr('y',p[1]+o[1]).attr('text-anchor',o[2]).text(N[k]);}
+  function draw(id){
+    if(!plans[id])id='a';
+    gR.selectAll('*').remove();gD.selectAll('*').remove();gL.selectAll('*').remove();
+    plans[id].forEach(function(s){seg(s,color[id],2.8);});
+    stops[id].forEach(function(k){dot(k,color[id],3.6);label(k,false);});
+    ['PAR','LON'].forEach(function(k){dot(k,'var(--route)',4.6);label(k,true);});
+  }
+  window.setPlanMap=draw;
+  draw(window.__plan||'a');
+  fetch('data/countries-50m.json').then(function(r){return r.json();}).then(function(t){
+    var fc=topojson.feature(t,t.objects.countries);
+    gLand.selectAll('path').data(fc.features.filter(function(f){var c=d3.geoCentroid(f);return c[0]>-30&&c[0]<40&&c[1]>25&&c[1]<72;}))
+      .enter().append('path').attr('class','land').attr('d',path);
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
